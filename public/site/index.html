@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wegroom - груминг на Савицкого, калькулятор цены (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Wegroom, груминг-салон в Минске, ул. Михаила Савицкого 12. Калькулятор цены по породе, онлайн-запись в YClients. Демо-концепт сайта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wegroom - груминг на Савицкого">
+<meta property="og:description" content="Демо-концепт сайта: цена груминга по породе за 20 секунд и запись в YClients.">
+<meta property="og:image" content="https://guzerchuk.site/demo/wegroom/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/wegroom/site/">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23EE8A4B'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%232A1407' font-family='Arial' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
+<script src="../data/data.js"></script>
+<script src="../shared/pricing.js"></script>
+<script>
+  // Ссылки сайта. BOOKING_URL и цены - из bot/config.json (data/data.js). ASK_URL - бот «Карта питомца»
+  // (в продакшене: https://t.me/<имя_бота>).
+  const BOOKING_URL = window.WG.booking.url;
+  const ASK_URL = "../bot/";
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--text2);font-size:15px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.btn{transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent-2)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--accent)}
+.btn svg{width:19px;height:19px;flex:none}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* demo ribbon */
+.demo{background:var(--text);color:#fff;font-size:12.5px;text-align:center;padding:7px var(--pad)}
+.demo b{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:2px 7px;margin-right:6px;font-weight:800}
+.demo a{color:#FBC9A6}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 19px/1 var(--font-head);letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.logo i svg{width:18px;height:18px;fill:var(--accent-ink)}
+nav{display:none;gap:22px;font-size:14.5px;font-weight:700;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent-text)}
+.bar .btn{width:auto;height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+
+/* hero */
+.hero{padding:28px 0 36px}
+.hero .wrap{display:grid;gap:22px}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--text2)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:31px;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--accent-text)}
+.hero .acts{display:grid;gap:10px;margin-top:20px;max-width:520px}
+.rate{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--text2)}
+.rate b{color:var(--text)}
+.rate svg{width:16px;height:16px;fill:var(--accent)}
+.shot{position:relative;border-radius:22px;overflow:hidden;background:var(--surface2);aspect-ratio:4/3.2}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.shot .ex{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;background:rgba(43,32,24,.72);color:#fff;padding:3px 8px;border-radius:7px}
+.petcard{position:absolute;right:10px;bottom:10px;left:10px;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 12px;display:grid;gap:2px;font-size:13px;max-width:270px;margin-left:auto}
+.petcard b{font:600 14px/1.2 var(--font-head)}
+.petcard span{color:var(--text2)}
+.petcard em{font-style:normal;font-weight:800;color:var(--danger)}
+
+/* calculator */
+#calc{background:var(--surface2);border-bottom:0}
+.calc{display:grid;gap:14px;margin-top:20px}
+.calc>*,.hero .wrap>*,.svc>span,.ex-row>span{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.fl{font:800 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.fl ~ .fl{margin-top:22px}
+.search{position:relative}
+.search input{width:100%;height:var(--btn-h);border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 44px 0 44px;font-size:16px;font-weight:700;outline:0}
+.search input:focus{border-color:var(--accent)}
+.search .lens{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--muted)}
+.search .clr{position:absolute;right:6px;top:50%;margin-top:-20px;width:40px;height:40px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:var(--muted);display:none}
+.search.has .clr{display:grid;place-items:center}
+.drop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;max-height:320px;overflow-y:auto}
+.drop.show{display:block}
+.drop button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;height:44px;padding:0 12px;border:0;background:transparent;border-radius:10px;cursor:pointer;text-align:left;font-weight:700;font-size:15px}
+.drop button small{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+.drop button:hover,.drop button.hl{background:var(--powder-2)}
+.drop .none{padding:10px 12px;font-size:14px;color:var(--text2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{height:44px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:800;font-size:13px;padding:0 2px;line-height:1.1}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.svcs{display:grid;gap:8px}
+.svc{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:62px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;text-align:left}
+.svc i{width:22px;height:22px;border-radius:50%;border:2px solid #CDBBA6}
+.svc.on{border-color:var(--accent);background:var(--powder-2)}
+.svc.on i{border:6px solid var(--accent)}
+.svc b{display:block;font-size:15.5px}
+.svc small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.svc span.p{font-weight:800;font-size:14px;white-space:nowrap}
+.svc.na span.p{color:var(--muted);font-weight:600;font-size:12.5px}
+.ex-row{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;margin-top:8px;background:var(--surface)}
+.ex-row input{position:absolute;opacity:0;pointer-events:none}
+.ex-row i{width:22px;height:22px;border-radius:7px;border:2px solid #CDBBA6}
+.ex-row.on{border-color:var(--accent);background:var(--powder-2)}
+.ex-row.on i{border:0;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.3' fill='none' stroke='%232A1407' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ex-row b{display:block;font-size:15px}
+.ex-row small{display:block;color:var(--muted);font-size:12.5px}
+.ex-row span.p{font-weight:800;font-size:14px;white-space:nowrap}
+
+.result{background:var(--text);color:#FBF1E6;border-radius:var(--r);padding:18px 16px 16px}
+.result .who{font-size:14px;color:#D8C4B0;font-weight:700}
+.result .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
+.result .big b{font:700 40px/1.05 var(--font-head);color:var(--accent);letter-spacing:-.02em}
+.result .big span{display:inline-block;font-size:12px;font-weight:800;border:1px solid #6A5545;color:#E9D6C2;border-radius:8px;padding:3px 8px}
+.result .lines{list-style:none;margin:10px 0 0;font-size:14px}
+.result .lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #45362B}
+.result .lines li b{white-space:nowrap}
+.result .na{margin-top:10px;padding:10px 12px;border-radius:12px;background:#45362B;font-size:14px}
+.result h3{font:800 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#B9A38E;margin:16px 0 8px}
+.result .why{list-style:none;font-size:14px;color:#E9D6C2;display:grid;gap:4px}
+.result .why li::before{content:"•";color:var(--accent);margin-right:8px}
+.result .acts{display:grid;gap:8px;margin-top:16px}
+.result .btn.ghost{color:#FBF1E6;border-color:#6A5545}
+.result .btn.ghost:hover{background:#3A2D24;border-color:var(--accent)}
+.result .rem{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:#D8C4B0}
+.result .rem svg{width:18px;height:18px;color:var(--accent);flex:none}
+.result .note{margin-top:12px;font-size:12.5px;color:#B9A38E}
+
+/* steps */
+.steps{list-style:none;display:grid;gap:10px;margin-top:20px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--powder);color:var(--accent-text);display:grid;place-items:center;font:700 17px/1 var(--font-head)}
+.steps b{display:block;font-size:15.5px}
+.steps span{color:var(--text2);font-size:14px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.gal figure{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--surface2)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:11.5px;font-weight:800;background:rgba(43,32,24,.74);color:#fff;padding:4px 8px;border-radius:7px;line-height:1.25}
+.gal .ph{border:2px dashed #D9C5AE;background:var(--powder-2);display:grid;place-items:center;text-align:center;padding:12px;color:var(--text2);font-size:13px;font-weight:700}
+.gal .ph svg{width:28px;height:28px;color:var(--accent-text);margin:0 auto 6px}
+.row-acts{display:grid;gap:10px;margin-top:16px;max-width:520px}
+
+/* reviews */
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:20px;display:grid;gap:14px}
+.rev .big{display:flex;align-items:baseline;gap:12px}
+.rev .big b{font:700 46px/1 var(--font-head);color:var(--accent-text)}
+.rev .big span{color:var(--text2);font-size:14px}
+
+/* contacts */
+.ct{display:grid;gap:14px;margin-top:20px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface2);height:300px}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.cl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px}
+.cl a{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:700}
+.cl > :first-child{border-top:0}
+.cl svg{width:20px;height:20px;color:var(--accent-text);flex:none}
+.cl small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+
+footer{padding:24px 0 96px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+footer a{color:var(--text2)}
+
+/* sticky bar on phones */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,239,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+@media (min-width:760px){
+  :root{--pad:28px}
+  h2{font-size:36px}
+  nav{display:flex}
+  .hero{padding:48px 0 56px}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero h1{font-size:50px}
+  .hero .acts,.row-acts{grid-template-columns:auto auto;justify-content:start}
+  .hero .acts .btn,.row-acts .btn{width:auto;padding:0 26px}
+  section{padding:68px 0}
+  .calc{grid-template-columns:1.25fr 1fr;align-items:start;gap:18px}
+  .panel{padding:22px}
+  .result{position:sticky;top:76px;padding:24px 22px 20px}
+  .result .big b{font-size:48px}
+  .svcs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .steps li{grid-template-columns:1fr;align-items:start}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .ct{grid-template-columns:1.4fr 1fr}
+  .map{height:100%;min-height:340px}
+  .rev{grid-template-columns:auto 1fr auto;align-items:center}
+  .stick{display:none}
+  footer{padding-bottom:28px}
+}
+@media (min-width:1000px){.gal{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:360px){.hero h1{font-size:27px}.seg button{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Демо-версия</b>демо-концепт, не официальный сайт · <a href="../" target="_top">к предложению</a></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="5.8" r="2.2"/><circle cx="14" cy="5.8" r="2.2"/><circle cx="18" cy="10" r="2.2"/><path d="M12 11c-3 0-6 4-6 6.5 0 1.8 1.6 2.5 3 2.2 1.2-.3 2-.7 3-.7s1.8.4 3 .7c1.4.3 3-.4 3-2.2C18 15 15 11 12 11z"/></svg></i>Wegroom</a>
+    <nav><a href="#calc">Цена</a><a href="#how">Как проходит</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn js-book" href="https://n1169472.yclients.ru/" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i></i>Демо-версия сайта</span>
+      <h1>Груминг на Савицкого · <em>5.0 на Яндекс.Картах</em></h1>
+      <p class="sub">Цена по породе за 20 секунд. Запись онлайн в YClients.</p>
+      <div class="acts">
+        <a class="btn" href="#calc"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18"/></svg>Рассчитать цену</a>
+        <a class="btn ghost js-book" href="https://n1169472.yclients.ru/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Записаться</a>
+      </div>
+      <div class="rate"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span><b>5.0</b> · 166 отзывов, 239 оценок на Яндекс.Картах</span></div>
+    </div>
+    <div class="shot">
+      <img src="../img/hero.jpg" alt="Собака на груминг-столе (фото-пример)">
+      <span class="ex">фото-пример</span>
+      <div class="petcard"><b>Буся · шпиц</b><span>Карта питомца для грумера</span><em>⚠ боится фена</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>Сколько стоит груминг</h2>
+    <p class="sub">Примерная цена. Точную назовёт грумер после осмотра.</p>
+    <div class="calc">
+      <div class="panel">
+        <div class="fl">Порода</div>
+        <div class="search" id="search">
+          <svg class="lens ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="breedInp" placeholder="Например, шпиц" autocomplete="off" aria-label="Порода" role="combobox" aria-expanded="false" aria-controls="drop">
+          <button class="clr" id="clr" aria-label="Очистить"><svg class="ico" viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <div class="drop" id="drop" role="listbox"></div>
+        </div>
+        <div class="chips" id="popular"></div>
+
+        <div class="fl">Размер</div>
+        <div class="seg" id="sizes"></div>
+        <div class="hint" id="sizeHint"></div>
+
+        <div class="fl">Шерсть</div>
+        <div class="chips" id="coats" style="margin-top:0"></div>
+        <div class="hint" id="coatHint"></div>
+
+        <div class="fl">Услуга</div>
+        <div class="svcs" id="svcs"></div>
+
+        <div class="fl">Дополнительно</div>
+        <div id="extras"></div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Как проходит визит</h2>
+    <p class="sub">Без звонков и переписки в директе.</p>
+    <ol class="steps">
+      <li><div><b>Цена</b><span>Калькулятор выше, 20 секунд.</span></div></li>
+      <li><div><b>Запись</b><span>Время онлайн в YClients.</span></div></li>
+      <li><div><b>Карта питомца</b><span>Страхи и аллергии - в Telegram.</span></div></li>
+      <li><div><b>Груминг</b><span>Грумер заранее знает особенности.</span></div></li>
+      <li><div><b>Фото и напоминание</b><span>Фото «после», потом «пора на стрижку».</span></div></li>
+    </ol>
+    <div class="row-acts">
+      <a class="btn js-ask" href="../bot/">Заполнить карту питомца</a>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>Работы</h2>
+    <p class="sub">Здесь будут работы из Instagram салона.</p>
+    <div class="gal">
+      <figure><img src="../img/after.jpg" alt="Шпиц (фото-пример)" loading="lazy" style="object-position:40% 50%"><figcaption>сюда - работы из Instagram</figcaption></figure>
+      <figure><img src="../img/poodle.jpg" alt="Пудель на груминге (фото-пример)" loading="lazy" style="object-position:30% 50%"><figcaption>сюда - работы из Instagram</figcaption></figure>
+      <figure><img src="../img/dryer.jpg" alt="Сушка после мытья (фото-пример)" loading="lazy" style="object-position:40% 50%"><figcaption>сюда - работы из Instagram</figcaption></figure>
+      <figure><img src="../img/pom.jpg" alt="Шпиц (фото-пример)" loading="lazy" style="object-position:35% 50%"><figcaption>сюда - работы из Instagram</figcaption></figure>
+      <figure class="ph"><div><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>сюда - работа из @wegroom_minsk</div></figure>
+      <figure class="ph"><div><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>сюда - работа из @wegroom_minsk</div></figure>
+    </div>
+    <div class="row-acts">
+      <a class="btn ghost" href="https://instagram.com/wegroom_minsk" target="_blank" rel="noopener">Смотреть @wegroom_minsk</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <div class="rev">
+      <div class="big"><b>5.0</b><span>166 отзывов,<br>239 оценок</span></div>
+      <p class="sub">Свежие - октябрь-ноябрь 2026. Все отзывы - на Яндекс.Картах.</p>
+      <a class="btn ghost js-ymaps" href="#" target="_blank" rel="noopener">Читать на Яндекс.Картах</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p class="sub">Минск, ул. Михаила Савицкого 12.</p>
+    <div class="ct">
+      <div class="map"><iframe title="Карта: Wegroom, Михаила Савицкого 12" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%D0%B0%20%D0%A1%D0%B0%D0%B2%D0%B8%D1%86%D0%BA%D0%BE%D0%B3%D0%BE%2012&amp;z=16"></iframe></div>
+      <div class="cl">
+        <a href="tel:+375293065512"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4.5-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg><span>+375 29 306-55-12<small>администратор</small></span></a>
+        <a href="https://wa.me/375293065512" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg><span>WhatsApp, Viber, Telegram<small>тот же номер</small></span></a>
+        <a href="https://instagram.com/wegroom_minsk" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>@wegroom_minsk<small>Instagram</small></span></a>
+        <a class="js-ask" href="../bot/"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3.5L10.5 13.5M21 3.5l-6.5 17-4-7-7-4z"/></svg><span>Карта питомца<small>Telegram-бот: особенности питомца для грумера</small></span></a>
+        <a class="js-ymaps" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Маршрут<small>Яндекс.Карты</small></span></a>
+        <a class="js-book" href="https://n1169472.yclients.ru/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Онлайн-запись<small>YClients</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Демо-концепт, не официальный сайт · Дмитрий Гузерчук · <a href="https://guzerchuk.site" target="_blank" rel="noopener">guzerchuk.site</a></span>
+    <span>Фото: Wikimedia Commons, <a href="../img/CREDITS.txt" target="_blank" rel="noopener">авторы и лицензии</a></span>
+  </div>
+</footer>
+
+<div class="stick">
+  <a class="btn js-book" href="https://n1169472.yclients.ru/" target="_blank" rel="noopener">Записаться</a>
+  <a class="btn ghost" href="#calc">Цена</a>
+</div>
+
+<script>
+(function(){
+'use strict';
+const W = window.WG, P = window.WGPrice, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cur = W.currency;
+const BR = Object.fromEntries(W.breeds.map(b => [b.id, b]));
+
+document.querySelectorAll('.js-book').forEach(a => { a.href = BOOKING_URL; });
+document.querySelectorAll('.js-ask').forEach(a => { a.href = ASK_URL; if (/^https?:/.test(ASK_URL)){ a.target = '_blank'; a.rel = 'noopener'; } else a.target = '_top'; });
+document.querySelectorAll('.js-ymaps').forEach(a => { a.href = W.business.maps.yandex; });
+
+/* ---------- state (from URL: ?breed=spitz&service=complex&extras=mats) ---------- */
+const Q = new URLSearchParams(location.search);
+const st = {breed:null, size:'s', coat:'long', service:'complex', extras:[]};
+function setBreed(id){
+  const b = BR[id]; if (!b) return;
+  st.breed = id;
+  if (b.size) st.size = b.size;
+  if (b.coat) st.coat = b.coat;
+  $('#breedInp').value = b.name; $('#search').classList.add('has');
+}
+if (Q.get('breed')) setBreed(Q.get('breed'));
+if (W.sizes.some(s => s.id === Q.get('size'))) st.size = Q.get('size');
+if (W.coats.some(c => c.id === Q.get('coat'))) st.coat = Q.get('coat');
+if (W.services.some(s => s.id === Q.get('service'))) st.service = Q.get('service');
+if (Q.get('extras')) st.extras = Q.get('extras').split(',').filter(e => W.extras.some(x => x.id === e));
+
+/* ---------- breed search ---------- */
+const inp = $('#breedInp'), drop = $('#drop');
+let hl = -1;
+function matches(text){
+  const t = P.norm(text).trim();
+  if (!t) return W.popular.map(id => BR[id]);
+  const byKey = P.findBreeds(W, text, 8);
+  const byName = W.breeds.filter(b => P.norm(b.name).includes(' ' + t) || P.norm(b.name).trim().startsWith(t) || b.keys.some(k => k.startsWith(t)));
+  const ids = [...new Set(byKey.concat(byName.map(b => b.id)))].slice(0, 8);
+  return ids.map(id => BR[id]);
+}
+function sizeName(id){ return (W.sizes.find(s => s.id === id) || {}).name || ''; }
+function openDrop(){
+  const list = matches(inp.value);
+  hl = list.length ? 0 : -1;
+  drop.innerHTML = list.length
+    ? list.map((b, i) => '<button type="button" role="option" data-id="' + b.id + '"' + (i === 0 ? ' class="hl"' : '') + '>' + esc(b.name) + (b.size ? '<small>' + esc(sizeName(b.size).toLowerCase()) + '</small>' : '') + '</button>').join('')
+    : '<div class="none">Не нашли породу? Выберите «Другая порода / метис» и укажите размер.</div><button type="button" data-id="other">Другая порода / метис</button>';
+  drop.classList.add('show'); inp.setAttribute('aria-expanded', 'true');
+}
+function closeDrop(){ drop.classList.remove('show'); inp.setAttribute('aria-expanded', 'false'); }
+inp.addEventListener('focus', openDrop);
+inp.addEventListener('input', () => { $('#search').classList.toggle('has', !!inp.value); openDrop(); });
+inp.addEventListener('keydown', e => {
+  const items = [...drop.querySelectorAll('button')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault(); if (!items.length) return;
+    hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((b, i) => b.classList.toggle('hl', i === hl));
+  } else if (e.key === 'Enter'){ e.preventDefault(); if (items[hl]) pick(items[hl].dataset.id); }
+  else if (e.key === 'Escape') closeDrop();
+});
+drop.addEventListener('mousedown', e => e.preventDefault());
+drop.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); });
+document.addEventListener('click', e => { if (!e.target.closest('#search')) closeDrop(); });
+$('#clr').onclick = () => { inp.value = ''; st.breed = null; $('#search').classList.remove('has'); render(); inp.focus(); };
+function pick(id){ setBreed(id); closeDrop(); inp.blur(); render(); }
+
+/* ---------- render ---------- */
+function render(){
+  $('#popular').innerHTML = W.popular.map(id => '<button type="button" class="chip' + (st.breed === id ? ' on' : '') + '" data-id="' + id + '">' + esc(id === 'other' ? 'Другая' : BR[id].name) + '</button>').join('');
+  $('#sizes').innerHTML = W.sizes.map(s => '<button type="button" class="' + (st.size === s.id ? 'on' : '') + '" data-id="' + s.id + '">' + esc(s.name) + '</button>').join('');
+  const sz = W.sizes.find(s => s.id === st.size);
+  $('#sizeHint').textContent = sz.hint + (st.breed && BR[st.breed].size === st.size ? ' · обычно для породы' : '');
+  $('#coats').innerHTML = W.coats.map(c => '<button type="button" class="chip' + (st.coat === c.id ? ' on' : '') + '" data-id="' + c.id + '">' + esc(c.name) + '</button>').join('');
+  $('#coatHint').textContent = 'Например: ' + W.coats.find(c => c.id === st.coat).hint;
+  $('#svcs').innerHTML = W.services.map(s => {
+    const q = P.quote(W, s.id, st.breed, st.size, st.coat, []);
+    return '<button type="button" class="svc' + (st.service === s.id ? ' on' : '') + (q.applicable ? '' : ' na') + '" data-id="' + s.id + '"><i></i><span><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small></span>' +
+      '<span class="p">' + (q.applicable ? esc(P.fmtRange(q.min, q.max, cur)) : 'не нужна') + '</span></button>';
+  }).join('');
+  $('#extras').innerHTML = W.extras.map(e => {
+    const [a, z] = e.price[st.size];
+    return '<label class="ex-row' + (st.extras.includes(e.id) ? ' on' : '') + '" data-id="' + e.id + '"><i></i><span><b>' + esc(e.name) + '</b><small>' + esc(e.desc) + '</small></span><span class="p">+' + esc(P.fmtRange(a, z, cur)) + '</span></label>';
+  }).join('');
+  renderResult();
+  const u = new URLSearchParams();
+  if (st.breed) u.set('breed', st.breed);
+  if (!st.breed || BR[st.breed].size !== st.size) u.set('size', st.size);
+  if (!st.breed || BR[st.breed].coat !== st.coat) u.set('coat', st.coat);
+  u.set('service', st.service);
+  if (Q.get('at')) u.set('at', Q.get('at'));
+  if (st.extras.length) u.set('extras', st.extras.join(','));
+  try { history.replaceState(null, '', '?' + u.toString() + location.hash); } catch (e) {}
+}
+function renderResult(){
+  const q = P.quote(W, st.service, st.breed, st.size, st.coat, st.extras);
+  const svc = W.services.find(s => s.id === st.service);
+  const b = st.breed ? BR[st.breed] : null;
+  const who = (b && b.id !== 'other' ? b.name : 'Ваша собака') + ' · ' + sizeName(st.size).toLowerCase() + ' · ' + svc.short;
+  let h = '<div class="who">' + esc(who) + '</div>';
+  if (q.applicable){
+    h += '<div class="big"><b>' + esc(P.fmtRange(q.min, q.max, cur)) + '</b><span>примерно</span></div>';
+    h += '<ul class="lines">' + q.lines.map(l => '<li><span>' + esc(l.label) + '</span><b>' + esc(P.fmtRange(l.min, l.max, cur)) + '</b></li>').join('') +
+      (svc.coat && q.k !== 1 ? '<li><span>Шерсть: ' + esc(W.coats.find(c => c.id === q.coat).name.toLowerCase()) + '</span><b>учтено</b></li>' : '') + '</ul>';
+  } else {
+    h += '<div class="na">Короткую шерсть не стригут. Подойдёт экспресс-линька или гигиена.</div>';
+  }
+  h += '<h3>От чего зависит цена</h3><ul class="why">' + W.price_factors.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+  h += '<div class="acts"><a class="btn js-book" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Записаться в YClients</a>' +
+    '<a class="btn ghost" href="' + esc(ASK_URL) + '" target="_top">Заполнить карту питомца</a></div>';
+  h += '<div class="rem"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span>' +
+    (b && b.id !== 'other' ? esc(b.name) + ': груминг' : 'Груминг') + ' примерно раз в ' + q.weeks + ' нед. Бот напомнит.</span></div>';
+  h += '<p class="note">' + esc(W.price_note) + '</p>';
+  $('#result').innerHTML = h;
+}
+$('#popular').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); });
+$('#sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.size = b.dataset.id; render(); } });
+$('#coats').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.coat = b.dataset.id; render(); } });
+$('#svcs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.service = b.dataset.id; render(); } });
+$('#extras').addEventListener('click', e => {
+  const r = e.target.closest('.ex-row'); if (!r) return; e.preventDefault();
+  const id = r.dataset.id; st.extras = st.extras.includes(id) ? st.extras.filter(x => x !== id) : st.extras.concat(id); render();
+});
+render();
+// ?at=calc: open on the calculator without a #hash (a hash in an iframe would also scroll the parent page)
+if (Q.get('at') === 'calc') window.scrollTo(0, $('#calc').offsetTop - 58);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Shared design tokens for the Wegroom proposal, site, bot and Direct emulators: warm cream background, one apricot accent. */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap");
+
+:root{
+  --bg:#FBF6EF;          /* page: warm cream */
+  --surface:#FFFFFF;     /* cards */
+  --surface2:#F5EBDD;    /* raised / inputs */
+  --line:#EADCC9;        /* hairlines */
+  --text:#2B2018;
+  --text2:#5F4E40;
+  --muted:#8E7B6B;
+  --accent:#EE8A4B;      /* the single accent: apricot, like a freshly groomed poodle */
+  --accent-ink:#2A1407;  /* text on accent (dark, readable) */
+  --accent-2:#E07A3A;    /* accent hover */
+  --accent-text:#B5531B; /* accent used as text on light backgrounds */
+  --powder:#FCE1CD;
+  --powder-2:#FDF0E5;
+  --ok:#4E9A6B;
+  --danger:#C0503F;
+  --r:16px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Rubik",system-ui,sans-serif;
+  --font:"Nunito",system-ui,sans-serif;
+}
+
+/* Buttons: fixed height, full width by default, no glow shadows. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  font:800 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn:disabled{background:#E6D9C8;color:#8E7B6B;cursor:default}
